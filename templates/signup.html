@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{ app_label or "Sign Up" }}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h2>{{ app_label or "Sign Up" }}</h2>
+<p class="app-info">This page is {{ app_label or "the app" }} on port {{ app_port }}.</p>
+
+<form method="POST">
+
+<input name="username" placeholder="Username">
+
+<input type="password" name="password" placeholder="Password">
+
+<input name="account_number" placeholder="Account ID Number">
+
+<button>Sign Up</button>
+
+</form>
+
+<p>Already have an account? <a href="/">Login here</a></p>
+
+</div>
+
+</body>
+</html>

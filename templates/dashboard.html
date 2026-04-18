@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>{{ app_label or "Dashboard" }}</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+
+<h2>{{ app_label or "Dashboard" }}</h2>
+<p class="app-info">This dashboard is served from port {{ app_port }}.</p>
+
+<h3>Account {{ account_number }} — {{ username }}</h3>
+<p><strong>Balance:</strong> {{ balance }}</p>
+
+<p><a class="btn" href="/logout">Logout</a></p>
+
+<h3>Transfer Money</h3>
+
+<form method="POST" action="/transfer">
+    <input name="receiver_id" placeholder="Receiver Account ID">
+    <input name="amount" placeholder="Amount">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button>Send Money</button>
+</form>
+
+<h3>Transaction History</h3>
+
+{% if transactions %}
+<table>
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Direction</th>
+            <th>Counterparty ID</th>
+            <th>Counterparty Name</th>
+            <th>Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+    {% for tx in transactions %}
+        <tr>
+            {% if tx.sender_account == account_number %}
+                <td>{{ tx.timestamp }}</td>
+                <td>Sent</td>
+                <td>{{ tx.receiver_account }}</td>
+                <td>{{ tx.receiver_name or 'Unknown' }}</td>
+                <td>-{{ tx.amount }}</td>
+            {% else %}
+                <td>{{ tx.timestamp }}</td>
+                <td>Received</td>
+                <td>{{ tx.sender_account }}</td>
+                <td>{{ tx.sender_name or 'Unknown' }}</td>
+                <td>+{{ tx.amount }}</td>
+            {% endif %}
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p>No transfers yet.</p>
+{% endif %}
+
+</div>
+
+</body>
+</html>
